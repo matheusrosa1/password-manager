@@ -1,12 +1,7 @@
 import { useState } from 'react';
-/* import { FormValuesTypes } from './types'; */
 
 type FormProps = {
   onCancel: () => void,
-  /*   handleChange:
-  (event:
-  React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => void, */
-
 };
 
 function Form({ onCancel }: FormProps) {
@@ -22,6 +17,33 @@ function Form({ onCancel }: FormProps) {
   && /\d/.test(password)
   && /[a-zA-Z]/.test(password)
   && /[!@#$%^&*()_+{}[\]:;<>,.?~\\-]/.test(password);
+
+  const validClassName = 'valid-password-check';
+  const invalidClassName = 'invalid-password-check';
+
+  function senhaComprimentoMinimo(senha: string): string {
+    return senha.length >= 8 ? validClassName : invalidClassName;
+  }
+
+  function senhaComprimentoMaximo(senha: string): string {
+    if (senha.length >= 8 && senha.length <= 16) {
+      return validClassName;
+    }
+    return invalidClassName;
+  }
+
+  function senhaContemLetraENumero(senha: string): string {
+    return /[0-9]/.test(senha) && /[a-zA-Z]/.test(senha)
+      ? validClassName
+      : invalidClassName;
+  }
+
+  function senhaContemCaractereEspecial(senha: string): string {
+    const caracteresEspeciais = '!@#$%^&*()_+{}[]:;<>,.?~-';
+    return [...senha].some((char) => caracteresEspeciais.includes(char))
+      ? 'valid-password-check'
+      : 'invalid-password-check';
+  }
 
   return (
     <div>
@@ -64,6 +86,29 @@ function Form({ onCancel }: FormProps) {
         <button type="submit" disabled={ !isFormValid }>Cadastrar</button>
         <button onClick={ onCancel }>Cancelar</button>
       </form>
+      <section>
+        <h4>Validação da senha</h4>
+        <ul>
+          <li
+            className={ senhaComprimentoMinimo(password) }
+          >
+            Possuir 8 ou mais caracteres
+
+          </li>
+          <li className={ senhaComprimentoMaximo(password) }>
+            Possuir até 16 caracteres
+
+          </li>
+          <li className={ senhaContemLetraENumero(password) }>
+            Possuir letras e números
+
+          </li>
+          <li className={ senhaContemCaractereEspecial(password) }>
+            Possuir algum caractere especial
+
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }
