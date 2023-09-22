@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FormValuesTypes } from './types';
 
 type FormProps = {
@@ -11,7 +12,32 @@ type FormProps = {
 
 function Form({ formValues, handleClick, handleChange }: FormProps) {
   const { serviceName, login, password, url } = formValues;
-  /*   const [allowButton, setAllowButton] =  */
+  const [allowButton, setAllowButton] = useState(false);
+
+  function validatePassword(password: string): boolean {
+    if (senha.length < 8 || senha.length > 16) {
+      return false;
+    }
+  
+    // Verifique se a senha contém pelo menos um número.
+    if (!/[0-9]/.test(senha)) {
+      return false;
+    }
+  
+    // Verifique se a senha contém pelo menos uma letra (maiúscula ou minúscula).
+    if (!/[a-zA-Z]/.test(senha)) {
+      return false;
+    }
+  
+    // Verifique se a senha contém pelo menos um caractere especial.
+    if (!/[!@#$%^&*()_+{}\[\]:;<>,.?~\\-]/.test(senha)) {
+      return false;
+    }
+  
+    // Se a senha atender a todos os critérios, retorne true.
+    return true;
+  }
+  }
 
   return (
     <div>

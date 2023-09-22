@@ -18,6 +18,9 @@ function App() {
   const handleClick = () => {
     setFormVisible(!isFormVisible);
   };
+  function validatePassword(initialFormValues.password: string): boolean {
+
+  }
 
   function handleChange(
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
