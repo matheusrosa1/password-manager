@@ -1,4 +1,8 @@
-function Form() {
+type FormProps = {
+  handleClick: () => void,
+};
+
+function Form({ handleClick }: FormProps) {
   return (
     <div>
       <form>
@@ -15,7 +19,7 @@ function Form() {
         <input type="text" id="url" />
 
         <button>Cadastrar</button>
-        <button id="showButton">Cancelar</button>
+        <button onClick={ handleClick }>Cancelar</button>
       </form>
     </div>
   );

@@ -2,31 +2,31 @@ import { useState } from 'react';
 import './App.css';
 import Form from './components/Form';
 import Header from './components/Header';
-import { FormValuesTypes, IntialConditionType } from './components/types';
+/* import { FormValuesTypes } from './components/types'; */
 
-const initialFormValues: FormValuesTypes = {
+/* const initialFormValues: FormValuesTypes = {
   serviceName: '',
   login: '',
   password: '',
   url: '',
-};
+}; */
 
 function App() {
-  const [formVisible, setFormVisible] = useState(false);
+  const [isFormVisible, setFormVisible] = useState(false);
+  const [isButtonVisible, setButtonVisible] = useState(true);
 
   function handleClick() {
     setFormVisible(true);
+    setButtonVisible(false);
   }
 
   return (
     <div>
       <Header />
-      {!formVisible && (
+      {isButtonVisible && (
         <button onClick={ handleClick }>Cadastrar nova senha</button>
       )}
-      {formVisible && (
-        <Form />
-      )}
+      {isFormVisible && <Form handleClick={ () => handleClick } />}
     </div>
   );
 }
