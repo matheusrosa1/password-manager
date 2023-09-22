@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FormValuesTypes } from './types';
+/* import { FormValuesTypes } from './types'; */
 
 type FormProps = {
   onCancel: () => void,
@@ -21,7 +21,7 @@ function Form({ onCancel }: FormProps) {
   && password.length <= 16
   && /\d/.test(password)
   && /[a-zA-Z]/.test(password)
-  && /[!@#$%^&*()_+{}\[\]:;<>,.?~\\-]/.test(password);
+  && /[!@#$%^&*()_+{}[\]:;<>,.?~\\-]/.test(password);
 
   return (
     <div>
