@@ -1,8 +1,8 @@
 type FormProps = {
-  handleClick: () => void,
+  onCancel: () => void,
 };
 
-function Form({ handleClick }: FormProps) {
+function Form({ onCancel }: FormProps) {
   return (
     <div>
       <form>
@@ -19,7 +19,7 @@ function Form({ handleClick }: FormProps) {
         <input type="text" id="url" />
 
         <button>Cadastrar</button>
-        <button onClick={ handleClick }>Cancelar</button>
+        <button onClick={ onCancel }>Cancelar</button>
       </form>
     </div>
   );
