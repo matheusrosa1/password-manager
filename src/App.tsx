@@ -14,20 +14,16 @@ import Header from './components/Header';
 function App() {
   const [isFormVisible, setFormVisible] = useState(false);
 
-  function handleClick() {
-    setFormVisible(true);
-  }
-  function handleFormCancel() {
-    setFormVisible(false);
-  }
+  const handleClick = () => {
+    setFormVisible(!isFormVisible);
+  };
 
   return (
     <div>
       <Header />
-      {!isFormVisible && (
-        <button onClick={ handleClick }>Cadastrar nova senha</button>
-      )}
-      {isFormVisible && <Form onCancel={ () => handleFormCancel } />}
+      {isFormVisible ? (
+        <Form onCancel={ handleClick } />)
+        : (<button onClick={ handleClick }>Cadastrar nova senha</button>)}
     </div>
   );
 }
