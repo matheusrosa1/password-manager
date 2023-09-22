@@ -15,7 +15,7 @@ function Form() {
         <input type="text" id="url" />
 
         <button>Cadastrar</button>
-        <button>Cancelar</button>
+        <button id="showButton">Cancelar</button>
       </form>
     </div>
   );
