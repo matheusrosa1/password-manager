@@ -1,6 +1,11 @@
 import { FormValuesTypes } from './types';
 
-function ServiceList({ services }: { services: FormValuesTypes[] }) {
+type ServiceListProps = {
+  services: FormValuesTypes[];
+  onRemoveService: (index:number) => void,
+};
+
+function ServiceList({ services, onRemoveService }: ServiceListProps) {
   return (
     <div>
       {services.length > 0 ? (
@@ -20,6 +25,11 @@ function ServiceList({ services }: { services: FormValuesTypes[] }) {
                 Senha:
                 {' '}
                 {service.password}
+                <button data-testid="remove-btn" onClick={ () => onRemoveService(index) }>
+                  X
+
+                </button>
+
               </li>
             ))}
           </ul>

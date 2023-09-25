@@ -26,6 +26,15 @@ function App() {
     setNoServices(false);
   };
 
+  const removeService = (index:number) => {
+    const updateServices = [...services];
+    updateServices.splice(index, 1);
+    setServices(updateServices);
+    if (updateServices.length === 0) {
+      setNoServices(true);
+    }
+  };
+
   return (
     <div>
       <Header />
@@ -37,7 +46,7 @@ function App() {
         : (<button onClick={ handleClick }>Cadastrar nova senha</button>)}
       {noServices ? <p>Nenhuma senha cadastrada</p>
         : null}
-      <ServiceList services={ services } />
+      <ServiceList services={ services } onRemoveService={ removeService } />
     </div>
   );
 }
