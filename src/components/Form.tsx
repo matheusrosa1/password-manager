@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { FormValuesTypes } from './types';
 
-const initialFormValues: FormValuesTypes = {
+/* const initialFormValues: FormValuesTypes = {
   service: '',
   login: '',
   password: '',
   url: '',
 };
-
+ */
 type FormProps = {
   onAddServices: (service: FormValuesTypes) => void,
   onCancel: () => void,
@@ -20,16 +20,6 @@ function Form({ onCancel, onAddServices }: FormProps) {
   const [password, setPassword] = useState('');
   const [url, setUrl] = useState('');
 
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    const newService: FormValuesTypes = {
-      service,
-      login,
-      password,
-      url,
-    };
-    onAddServices(newService);
-  };
   /*   function listServices(array: FormValuesTypes[]) {
     return (
       <div>
@@ -49,6 +39,20 @@ function Form({ onCancel, onAddServices }: FormProps) {
   && /\d/.test(password)
   && /[a-zA-Z]/.test(password)
   && /[!@#$%^&*()_+{}[\]:;<>,.?~\\-]/.test(password);
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (isFormValid) {
+      const newService: FormValuesTypes = {
+        service,
+        login,
+        password,
+        url,
+      };
+      onAddServices(newService);
+      onCancel();
+    }
+  };
 
   const validClassName = 'valid-password-check';
   const invalidClassName = 'invalid-password-check';
@@ -84,7 +88,6 @@ function Form({ onCancel, onAddServices }: FormProps) {
         <input
           type="text"
           id="service"
-          required
           value={ service }
           onChange={ (event) => setService(event.target.value) }
         />
@@ -93,7 +96,6 @@ function Form({ onCancel, onAddServices }: FormProps) {
         <input
           type="text"
           id="login"
-          required
           value={ login }
           onChange={ (event) => setLogin(event.target.value) }
         />
@@ -102,7 +104,6 @@ function Form({ onCancel, onAddServices }: FormProps) {
         <input
           type="password"
           id="password"
-          required
           value={ password }
           onChange={ (event) => setPassword(event.target.value) }
         />
