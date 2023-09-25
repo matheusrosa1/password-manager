@@ -1,3 +1,5 @@
+/* import { useState } from 'react'; */
+import { useState } from 'react';
 import { FormValuesTypes } from './types';
 
 type ServiceListProps = {
@@ -5,11 +7,28 @@ type ServiceListProps = {
   onRemoveService: (index:number) => void,
 };
 
-function ServiceList({ services, onRemoveService }: ServiceListProps) {
+function ServiceList({
+  services, onRemoveService }: ServiceListProps) {
+  const [isChecked, setIsChecked] = useState(false);
+
+  const handleCheckboxChange = () => {
+    setIsChecked(!isChecked);
+  };
+
   return (
     <div>
       {services.length > 0 ? (
         <div>
+          <section>
+            <label htmlFor="hiddenPassword">Esconder senhas</label>
+            <input
+              type="checkbox"
+              name="hiddenPassword"
+              id="hiddenPassword"
+              checked={ isChecked }
+              onChange={ handleCheckboxChange }
+            />
+          </section>
           <h2>Serviços Cadastrados</h2>
           <ul>
             {services.map((service, index) => (
@@ -24,7 +43,7 @@ function ServiceList({ services, onRemoveService }: ServiceListProps) {
                 <br />
                 Senha:
                 {' '}
-                {service.password}
+                {isChecked ? '******' : service.password}
                 <button data-testid="remove-btn" onClick={ () => onRemoveService(index) }>
                   X
 
@@ -33,6 +52,7 @@ function ServiceList({ services, onRemoveService }: ServiceListProps) {
               </li>
             ))}
           </ul>
+
         </div>
       ) : null}
     </div>

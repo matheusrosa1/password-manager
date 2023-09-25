@@ -89,7 +89,7 @@ function Form({ onCancel, onAddServices }: FormProps) {
 
         <label htmlFor="password">Senha</label>
         <input
-          type="password"
+          type="password" // verificar input time text
           id="password"
           value={ password }
           onChange={ (event) => setPassword(event.target.value) }
@@ -135,6 +135,7 @@ function Form({ onCancel, onAddServices }: FormProps) {
           </li>
         </ul>
       </section>
+
     </div>
   );
 }

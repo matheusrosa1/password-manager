@@ -46,7 +46,10 @@ function App() {
         : (<button onClick={ handleClick }>Cadastrar nova senha</button>)}
       {noServices ? <p>Nenhuma senha cadastrada</p>
         : null}
-      <ServiceList services={ services } onRemoveService={ removeService } />
+      <ServiceList
+        services={ services }
+        onRemoveService={ removeService }
+      />
     </div>
   );
 }
