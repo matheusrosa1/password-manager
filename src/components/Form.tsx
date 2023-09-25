@@ -11,7 +11,6 @@ import { FormValuesTypes } from './types';
 type FormProps = {
   onAddServices: (service: FormValuesTypes) => void,
   onCancel: () => void,
-/*   onAddService: (service: FormValuesTypes) => void, */
 };
 
 function Form({ onCancel, onAddServices }: FormProps) {
@@ -19,18 +18,6 @@ function Form({ onCancel, onAddServices }: FormProps) {
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [url, setUrl] = useState('');
-
-  /*   function listServices(array: FormValuesTypes[]) {
-    return (
-      <div>
-        {array.length === 0 && <p>nenhuma senha cadastrada</p>}
-        {array.map((serv) => (
-          key={serv.name}
-          { serv }
-        }
-      </ul>
-    );
-  } */
 
   const isFormValid = service !== ''
   && login !== ''

@@ -40,18 +40,6 @@ function App() {
       <ServiceList services={ services } />
     </div>
   );
-/*     <div>
-      <Header />
-      {isFormVisible ? (
-        <Form
-          onCancel={ handleClick }
-          handleSubmit={ addService }
-        />)
-        : (<button onClick={ handleClick }>Cadastrar nova senha</button>)}
-      {noServices && <p>Nenhuma senha cadastrada</p>}
-      <ServiceList services={services}>
-    </div>
-  ); */
 }
 
 export default App;
