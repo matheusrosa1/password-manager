@@ -1,5 +1,5 @@
 export type FormValuesTypes = {
-  serviceName: string;
+  service: string;
   login: string;
   password: string;
   url: string;

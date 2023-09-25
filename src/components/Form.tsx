@@ -1,14 +1,46 @@
 import { useState } from 'react';
+import { FormValuesTypes } from './types';
 
-type FormProps = {
-  onCancel: () => void,
+const initialFormValues: FormValuesTypes = {
+  service: '',
+  login: '',
+  password: '',
+  url: '',
 };
 
-function Form({ onCancel }: FormProps) {
+type FormProps = {
+  onAddServices: (service: FormValuesTypes) => void,
+  onCancel: () => void,
+/*   onAddService: (service: FormValuesTypes) => void, */
+};
+
+function Form({ onCancel, onAddServices }: FormProps) {
   const [service, setService] = useState('');
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [url, setUrl] = useState('');
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const newService: FormValuesTypes = {
+      service,
+      login,
+      password,
+      url,
+    };
+    onAddServices(newService);
+  };
+  /*   function listServices(array: FormValuesTypes[]) {
+    return (
+      <div>
+        {array.length === 0 && <p>nenhuma senha cadastrada</p>}
+        {array.map((serv) => (
+          key={serv.name}
+          { serv }
+        }
+      </ul>
+    );
+  } */
 
   const isFormValid = service !== ''
   && login !== ''
@@ -47,7 +79,7 @@ function Form({ onCancel }: FormProps) {
 
   return (
     <div>
-      <form>
+      <form onSubmit={ handleSubmit }>
         <label htmlFor="service">Nome do serviço</label>
         <input
           type="text"
@@ -83,7 +115,13 @@ function Form({ onCancel }: FormProps) {
           onChange={ (event) => setUrl(event.target.value) }
         />
 
-        <button type="submit" disabled={ !isFormValid }>Cadastrar</button>
+        <button
+          type="submit"
+          disabled={ !isFormValid }
+        >
+          Cadastrar
+
+        </button>
         <button onClick={ onCancel }>Cancelar</button>
       </form>
       <section>
